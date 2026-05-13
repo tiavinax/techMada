@@ -2,25 +2,35 @@
 
 namespace App\Filters;
 
+use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
-use CodeIgniter\Filters\FilterInterface;
 
 class RoleFilter implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
         $session = session();
-        $user = $session->get('user');
-        // $arguments contient le(s) rôle(s) autorisé(s)
-        // ex: ['admin'] 
-        if (!$user || !in_array($user['role'], $arguments ?? [])) {
-            return redirect()->to('/')->with('erreur', 'Accès refusé : droits insuffisants');
+        $role = $session->get('role') ?? 'visiteur';
+
+        if (empty($arguments)) {
+            return null;
         }
+
+        $allowedRoles = array_map('strtolower', $arguments);
+        if (!in_array(strtolower($role), $allowedRoles, true)) {
+            if ($role === 'visiteur') {
+                return redirect()->to('/login');
+            }
+
+            return redirect()->to('/');
+        }
+
+        return null;
     }
-    public function after(RequestInterface $request, ResponseInterface
-    $response, $arguments = null)
+
+    public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
     {
-        // Rien à faire après
+        return null;
     }
 }

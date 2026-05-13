@@ -3,59 +3,37 @@
 namespace App\Controllers;
 
 use CodeIgniter\Controller;
-use CodeIgniter\HTTP\RequestInterface;
-use CodeIgniter\HTTP\ResponseInterface;
-use Psr\Log\LoggerInterface;
 
-/**
- * BaseController provides a convenient place for loading components
- * and performing functions that are needed by all your controllers.
- *
- * Extend this class in any new controllers:
- * ```
- *     class Home extends BaseController
- * ```
- *
- * For security, be sure to declare any new methods as protected or private.
- */
-abstract class BaseController extends Controller
+class BaseController extends Controller
 {
     /**
-     * Be sure to declare properties for any property fetch you initialized.
-     * The creation of dynamic property is deprecated in PHP 8.2.
+     * @var array<int, string>
      */
+    protected $helpers = ['form', 'url'];
 
-    // protected $session;
-
-    /**
-     * Instance of the main Request object.
-     *
-     * @var CLIRequest|IncomingRequest
-     */
-    protected $request;
-
-      /**
-     * An array of helpers to be loaded automatically upon
-     * class instantiation. These helpers will be available
-     * to all other controllers that extend BaseController.
-     *
-     * @var list<string>
-     */
-    protected $helpers = ['pdf', 'form', 'url', 'session'];  
-
-    /**
-     * @return void
-     */
-    public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
+    protected function requireRole(string $role)
     {
-        // Load here all helpers you want to be available in your controllers that extend BaseController.
-        // Caution: Do not put the this below the parent::initController() call below.
-        // $this->helpers = ['form', 'url'];
+        $session = session();
+        if ($session->get('role') !== $role) {
+            $session->setFlashdata('error', 'Acces refuse.');
+            return redirect()->to('/');
+        }
 
-        // Caution: Do not edit this line.
-        parent::initController($request, $response, $logger);
+        return null;
+    }
 
-        // Preload any models, libraries, etc, here.
-        // $this->session = service('session');
+    /**
+     * @param array<int, string> $roles
+     */
+    protected function requireAnyRole(array $roles)
+    {
+        $session = session();
+        $current = (string) $session->get('role');
+        if (!in_array($current, $roles, true)) {
+            $session->setFlashdata('error', 'Acces refuse.');
+            return redirect()->to('/');
+        }
+
+        return null;
     }
 }

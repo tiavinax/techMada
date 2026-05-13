@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Database\Seeders;
+namespace App\Database\Seeds;
 
 use CodeIgniter\Database\Seeder;
 
@@ -9,15 +9,20 @@ class DepartementsSeeder extends Seeder
     public function run()
     {
         $data = [
-            ['nom' => 'Informatique', 'description' => 'Développement et infrastructure'],
-            ['nom' => 'Ressources Humaines', 'description' => 'Gestion du personnel'],
-            ['nom' => 'Commercial', 'description' => 'Ventes et relations clients'],
-            ['nom' => 'Comptabilité', 'description' => 'Gestion financière'],
-            ['nom' => 'Direction', 'description' => 'Direction générale'],
+            [
+                'nom' => 'Informatique',
+                'description' => 'Infrastructure, support et developpement applicatif.',
+            ],
+            [
+                'nom' => 'Ressources Humaines',
+                'description' => 'Gestion des talents, paie et administration du personnel.',
+            ],
+            [
+                'nom' => 'Finance',
+                'description' => 'Comptabilite, budget et controle financier.',
+            ],
         ];
 
-        foreach ($data as $departement) {
-            $this->db->table('departements')->insert($departement);
-        }
+        $this->db->table('departements')->insertBatch($data);
     }
 }

@@ -8,7 +8,6 @@ use CodeIgniter\Log\Handlers\HandlerInterface;
 
 class Logger extends BaseConfig
 {
-
     /**
      * --------------------------------------------------------------------------
      * Error Logging Threshold

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Database\Seeders;
+namespace App\Database\Seeds;
 
 use CodeIgniter\Database\Seeder;
 
@@ -8,56 +8,49 @@ class EmployesSeeder extends Seeder
 {
     public function run()
     {
-        // Récupérer les IDs des départements
-        $deptInfo = $this->db->table('departements')->where('nom', 'Informatique')->get()->getRow();
-        $deptRH = $this->db->table('departements')->where('nom', 'Ressources Humaines')->get()->getRow();
-        $deptDirection = $this->db->table('departements')->where('nom', 'Direction')->get()->getRow();
-
         $data = [
             [
-                'nom' => 'Admin',
-                'prenom' => 'Super',
-                'email' => 'admin@techmada.com',
-                'mot_de_passe' => password_hash('admin123', PASSWORD_DEFAULT),
+                'nom' => 'Rabe',
+                'prenom' => 'Admin',
+                'email' => 'admin@techmada.mg',
+                'password' => password_hash('admin123', PASSWORD_DEFAULT),
                 'role' => 'admin',
-                'departement_id' => $deptDirection->id,
-                'date_embauche' => '2020-01-01',
+                'departement_id' => 1,
+                'date_embauche' => '2022-01-15',
                 'actif' => 1,
             ],
             [
-                'nom' => 'RH',
-                'prenom' => 'Responsable',
-                'email' => 'rh@techmada.com',
-                'mot_de_passe' => password_hash('rh123', PASSWORD_DEFAULT),
+                'nom' => 'Randria',
+                'prenom' => 'Rh',
+                'email' => 'rh@techmada.mg',
+                'password' => password_hash('rh123', PASSWORD_DEFAULT),
                 'role' => 'rh',
-                'departement_id' => $deptRH->id,
-                'date_embauche' => '2021-03-15',
-                'actif' => 1,
-            ],
-            [
-                'nom' => 'Dupont',
-                'prenom' => 'Jean',
-                'email' => 'jean.dupont@techmada.com',
-                'mot_de_passe' => password_hash('employe123', PASSWORD_DEFAULT),
-                'role' => 'employe',
-                'departement_id' => $deptInfo->id,
+                'departement_id' => 2,
                 'date_embauche' => '2022-06-01',
                 'actif' => 1,
             ],
             [
-                'nom' => 'Martin',
-                'prenom' => 'Sophie',
-                'email' => 'sophie.martin@techmada.com',
-                'mot_de_passe' => password_hash('employe123', PASSWORD_DEFAULT),
+                'nom' => 'Rakoto',
+                'prenom' => 'Soa',
+                'email' => 'employe@techmada.mg',
+                'password' => password_hash('emp123', PASSWORD_DEFAULT),
                 'role' => 'employe',
-                'departement_id' => $deptInfo->id,
-                'date_embauche' => '2023-01-10',
+                'departement_id' => 1,
+                'date_embauche' => '2023-03-10',
+                'actif' => 1,
+            ],
+            [
+                'nom' => 'Rasoanaivo',
+                'prenom' => 'Tina',
+                'email' => 'employe2@techmada.mg',
+                'password' => password_hash('emp123', PASSWORD_DEFAULT),
+                'role' => 'employe',
+                'departement_id' => 3,
+                'date_embauche' => '2023-10-01',
                 'actif' => 1,
             ],
         ];
 
-        foreach ($data as $employe) {
-            $this->db->table('employes')->insert($employe);
-        }
+        $this->db->table('employes')->insertBatch($data);
     }
 }

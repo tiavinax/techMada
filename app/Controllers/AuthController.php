@@ -2,34 +2,61 @@
 
 namespace App\Controllers;
 
-use App\Models\UserModel;
-use App\Models\ProfilPhysiqueModel;
+use App\Models\EmployeModel;
 
 class AuthController extends BaseController
 {
-    // ==================== AFFICHAGE DES VUES ====================
-
     public function login()
     {
-        if (session()->has('user_id')) {
-            // Redirection selon le rôle
-            if (session()->get('role') === 'admin') {
-                return redirect()->to('/admin');
-            }
-            return redirect()->to('/dashboard');
-        }
-        return view('auth/login');
-    }
+        $session = session();
+        if (strtolower($this->request->getMethod()) === 'post') {
+            $email = trim((string) $this->request->getPost('email'));
+            $password = (string) $this->request->getPost('password');
 
-    public function home()
-    {
-        return view('conges-rh');
+            if ($email === '' || $password === '') {
+                $session->setFlashdata('error', 'Email et mot de passe requis.');
+                return redirect()->to('/login');
+            }
+
+            $model = new EmployeModel();
+            $employe = $model->findByEmail($email);
+
+            if (!$employe || !password_verify($password, $employe['password'])) {
+                $session->setFlashdata('error', 'Identifiants incorrects.');
+                return redirect()->to('/login');
+            }
+
+            if ((int) $employe['actif'] !== 1) {
+                $session->setFlashdata('error', 'Compte desactive.');
+                return redirect()->to('/login');
+            }
+
+            $session->regenerate();
+            $session->set([
+                'employe_id' => $employe['id'],
+                'employe_nom' => trim($employe['prenom'] . ' ' . $employe['nom']),
+                'role' => $employe['role'],
+                'departement_id' => $employe['departement_id'],
+            ]);
+
+            switch ($employe['role']) {
+                case 'admin':
+                    return redirect()->to('/admin');
+                case 'rh':
+                    return redirect()->to('/rh');
+                default:
+                    return redirect()->to('/employe');
+            }
+        }
+
+        return view('auth/login', [
+            'title' => 'Connexion',
+        ]);
     }
-  
 
     public function logout()
     {
         session()->destroy();
-        return redirect()->to('/login')->with('success', 'Vous êtes déconnecté');
+        return redirect()->to('/login');
     }
 }

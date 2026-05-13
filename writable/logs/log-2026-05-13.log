@@ -1,122 +1,89 @@
-ERROR - 2026-05-13 07:51:04 --> Can't create table `regime`.`employes` (errno: 150 "Foreign key constraint is incorrectly formed")
-in SYSTEMPATH/Database/MySQLi/Connection.php on line 300.
- 1 SYSTEMPATH/Database/MySQLi/Connection.php(300): mysqli->query()
- 2 SYSTEMPATH/Database/BaseConnection.php(910): CodeIgniter\Database\MySQLi\Connection->execute()
- 3 SYSTEMPATH/Database/BaseConnection.php(827): CodeIgniter\Database\BaseConnection->simpleQuery()
- 4 SYSTEMPATH/Database/Forge.php(570): CodeIgniter\Database\BaseConnection->query()
- 5 APPPATH/Database/Migrations/2025_05_13_000003_create_employes_table.php(56): CodeIgniter\Database\Forge->createTable()
- 6 SYSTEMPATH/Database/MigrationRunner.php(1014): App\Database\Migrations\CreateEmployesTable->up()
- 7 SYSTEMPATH/Database/MigrationRunner.php(202): CodeIgniter\Database\MigrationRunner->migrate()
- 8 SYSTEMPATH/Commands/Database/Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest()
- 9 SYSTEMPATH/CLI/SignalTrait.php(245): CodeIgniter\Commands\Database\Migrate::CodeIgniter\Commands\Database\{closure}()
-10 SYSTEMPATH/Commands/Database/Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked()
-11 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Migrate->run()
-12 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
-13 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
-14 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
-15 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 07:51:04 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
+CRITICAL - 2026-05-13 06:46:11 --> CodeIgniter\Exceptions\CriticalError: The required PHP extension "sqlite3" is not loaded. Install and enable it to use "SQLite3" driver.
 [Method: CLI, Route: migrate]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Migrate.php(104): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Migrate->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-ERROR - 2026-05-13 07:51:41 --> Can't create table `regime`.`employes` (errno: 150 "Foreign key constraint is incorrectly formed")
-in SYSTEMPATH/Database/MySQLi/Connection.php on line 300.
- 1 SYSTEMPATH/Database/MySQLi/Connection.php(300): mysqli->query()
- 2 SYSTEMPATH/Database/BaseConnection.php(910): CodeIgniter\Database\MySQLi\Connection->execute()
- 3 SYSTEMPATH/Database/BaseConnection.php(827): CodeIgniter\Database\BaseConnection->simpleQuery()
- 4 SYSTEMPATH/Database/Forge.php(570): CodeIgniter\Database\BaseConnection->query()
- 5 APPPATH/Database/Migrations/2025_05_13_000003_create_employes_table.php(56): CodeIgniter\Database\Forge->createTable()
- 6 SYSTEMPATH/Database/MigrationRunner.php(1014): App\Database\Migrations\CreateEmployesTable->up()
- 7 SYSTEMPATH/Database/MigrationRunner.php(202): CodeIgniter\Database\MigrationRunner->migrate()
- 8 SYSTEMPATH/Commands/Database/Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest()
- 9 SYSTEMPATH/CLI/SignalTrait.php(245): CodeIgniter\Commands\Database\Migrate::CodeIgniter\Commands\Database\{closure}()
-10 SYSTEMPATH/Commands/Database/Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked()
-11 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Migrate->run()
-12 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
-13 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
-14 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
-15 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 07:51:41 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
-[Method: CLI, Route: migrate]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Migrate.php(104): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Migrate->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 07:59:21 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
-[Method: CLI, Route: db:seed/AppDatabaseSeedersDatabaseSeeder]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Seed.php(81): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Seed->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 08:00:08 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
-[Method: CLI, Route: db:seed/AppDatabaseSeedersDepartementsSeeder]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Seed.php(81): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Seed->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 08:00:08 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
-[Method: CLI, Route: db:seed/AppDatabaseSeedersTypesCongeSeeder]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Seed.php(81): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Seed->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 08:00:08 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
-[Method: CLI, Route: db:seed/AppDatabaseSeedersEmployesSeeder]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Seed.php(81): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Seed->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 08:00:08 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
-[Method: CLI, Route: db:seed/AppDatabaseSeedersSoldesSeeder]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Seed.php(81): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Seed->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
-CRITICAL - 2026-05-13 08:00:28 --> ErrorException: require(/home/tiavina-anjaranomena/SYST-INFO/techMada/app/Views/errors/cli/error_exception.php): Failed to open stream: No such file or directory
-[Method: CLI, Route: db:seed/AppDatabaseSeedersDatabaseSeeder]
-in SYSTEMPATH/CLI/BaseCommand.php on line 133.
- 1 SYSTEMPATH/CLI/BaseCommand.php(133): CodeIgniter\Debug\Exceptions->errorHandler()
- 2 SYSTEMPATH/CLI/BaseCommand.php(133): require()
- 3 SYSTEMPATH/Commands/Database/Seed.php(81): CodeIgniter\CLI\BaseCommand->showError()
- 4 SYSTEMPATH/CLI/Commands.php(74): CodeIgniter\Commands\Database\Seed->run()
- 5 SYSTEMPATH/CLI/Console.php(47): CodeIgniter\CLI\Commands->run()
- 6 SYSTEMPATH/Boot.php(442): CodeIgniter\CLI\Console->run()
- 7 SYSTEMPATH/Boot.php(166): CodeIgniter\Boot::runCommand()
- 8 ROOTPATH/spark(87): CodeIgniter\Boot::bootSpark()
+in SYSTEMPATH\Database\Database.php on line 186.
+ 1 SYSTEMPATH\Database\Database.php(59): CodeIgniter\Database\Database->checkDbExtension('SQLite3')
+ 2 SYSTEMPATH\Database\Config.php(82): CodeIgniter\Database\Database->load([...], 'default')
+ 3 SYSTEMPATH\Common.php(391): CodeIgniter\Database\Config::connect('default', true)
+ 4 SYSTEMPATH\Database\MigrationRunner.php(156): db_connect(null)
+ 5 SYSTEMPATH\Config\Services.php(421): CodeIgniter\Database\MigrationRunner->__construct(Object(Config\Migrations), null)
+ 6 SYSTEMPATH\Config\BaseService.php(325): CodeIgniter\Config\Services::migrations(Object(Config\Migrations), null, false)
+ 7 SYSTEMPATH\Config\BaseService.php(264): CodeIgniter\Config\BaseService::__callStatic('migrations', [...])
+ 8 SYSTEMPATH\Config\Services.php(416): CodeIgniter\Config\BaseService::getSharedInstance('migrations', null, null)
+ 9 SYSTEMPATH\Config\BaseService.php(334): CodeIgniter\Config\Services::migrations()
+10 SYSTEMPATH\Config\BaseService.php(203): CodeIgniter\Config\BaseService::__callStatic('migrations', [])
+11 SYSTEMPATH\Common.php(1078): CodeIgniter\Config\BaseService::get('migrations')
+12 SYSTEMPATH\Commands\Database\Migrate.php(73): service('migrations')
+13 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run([])
+14 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', [])
+15 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+16 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+17 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+ERROR - 2026-05-13 06:48:50 --> near "'InnoDB'": syntax error
+in SYSTEMPATH\Database\SQLite3\Connection.php on line 163.
+ 1 SYSTEMPATH\Database\SQLite3\Connection.php(163): SQLite3->exec('CREATE TABLE `departements` (
+	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
+	`nom` VARCHAR NOT NULL,
+	`description` TEXT NULL
+) ENGINE \'InnoDB\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(910): CodeIgniter\Database\SQLite3\Connection->execute('CREATE TABLE `departements` (
+	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
+	`nom` VARCHAR NOT NULL,
+	`description` TEXT NULL
+) ENGINE \'InnoDB\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(827): CodeIgniter\Database\BaseConnection->simpleQuery('CREATE TABLE `departements` (
+	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
+	`nom` VARCHAR NOT NULL,
+	`description` TEXT NULL
+) ENGINE \'InnoDB\'')
+ 4 SYSTEMPATH\Database\Forge.php(570): CodeIgniter\Database\BaseConnection->query('CREATE TABLE `departements` (
+	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
+	`nom` VARCHAR NOT NULL,
+	`description` TEXT NULL
+) ENGINE \'InnoDB\'')
+ 5 APPPATH\Database\Migrations\2026-05-13-000001_CreateDepartements.php(28): CodeIgniter\Database\Forge->createTable('departements', true, [...])
+ 6 SYSTEMPATH\Database\MigrationRunner.php(1014): App\Database\Migrations\CreateDepartements->up()
+ 7 SYSTEMPATH\Database\MigrationRunner.php(202): CodeIgniter\Database\MigrationRunner->migrate('up', Object(stdClass))
+ 8 SYSTEMPATH\Commands\Database\Migrate.php(89): CodeIgniter\Database\MigrationRunner->latest(null)
+ 9 SYSTEMPATH\CLI\SignalTrait.php(245): CodeIgniter\Commands\Database\Migrate::CodeIgniter\Commands\Database\{closure}()
+10 SYSTEMPATH\Commands\Database\Migrate.php(88): CodeIgniter\Commands\Database\Migrate->withSignalsBlocked(Object(Closure))
+11 SYSTEMPATH\CLI\Commands.php(74): CodeIgniter\Commands\Database\Migrate->run([])
+12 SYSTEMPATH\CLI\Console.php(47): CodeIgniter\CLI\Commands->run('migrate', [])
+13 SYSTEMPATH\Boot.php(442): CodeIgniter\CLI\Console->run()
+14 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+15 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+ERROR - 2026-05-13 10:32:20 --> Error connecting to the database: Error: Class "SQLite3" not found in /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Database/SQLite3/Connection.php:111
+Stack trace:
+#0 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Database/BaseConnection.php(555): CodeIgniter\Database\SQLite3\Connection->connect()
+#1 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Database/SQLite3/Connection.php(74): CodeIgniter\Database\BaseConnection->initialize()
+#2 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Database/BaseConnection.php(795): CodeIgniter\Database\SQLite3\Connection->initialize()
+#3 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#4 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Model.php(295): CodeIgniter\Database\BaseBuilder->get()
+#5 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 /home/tiavina-anjaranomena/SYST-INFO/techMada/app/Models/EmployeModel.php(30): CodeIgniter\BaseModel->first()
+#7 /home/tiavina-anjaranomena/SYST-INFO/techMada/app/Controllers/AuthController.php(22): App\Models\EmployeModel->findByEmail()
+#8 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/CodeIgniter.php(951): App\Controllers\AuthController->login()
+#9 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+#10 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+#11 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#12 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#13 /home/tiavina-anjaranomena/SYST-INFO/techMada/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#14 /home/tiavina-anjaranomena/SYST-INFO/techMada/system/rewrite.php(44): require_once('...')
+#15 {main}
+CRITICAL - 2026-05-13 10:32:21 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [SQLite3]: Class "SQLite3" not found
+[Method: POST, Route: login]
+in SYSTEMPATH/Database/BaseConnection.php on line 606.
+ 1 SYSTEMPATH/Database/SQLite3/Connection.php(74): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseConnection.php(795): CodeIgniter\Database\SQLite3\Connection->initialize()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Model.php(295): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH/BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 6 APPPATH/Models/EmployeModel.php(30): CodeIgniter\BaseModel->first()
+ 7 APPPATH/Controllers/AuthController.php(22): App\Models\EmployeModel->findByEmail()
+ 8 SYSTEMPATH/CodeIgniter.php(951): App\Controllers\AuthController->login()
+ 9 SYSTEMPATH/CodeIgniter.php(497): CodeIgniter\CodeIgniter->runController()
+10 SYSTEMPATH/CodeIgniter.php(340): CodeIgniter\CodeIgniter->handleRequest()
+11 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+14 SYSTEMPATH/rewrite.php(44): require_once('/home/tiavina-anjaranomena/SYST-INFO/techMada/public/index.php')
